@@ -1,5 +1,7 @@
 #  TravelMind AI — Intelligent Multi-Agent Trip Planning Platform
 
+> **Status:** Not deployed yet. Deployment (Docker, CI, Azure) is in progress.
+
 > **Voice-enabled AI trip planner powered by a multi-agent LangGraph pipeline with real-time flight, hotel, and weather data.**
 
 ---
