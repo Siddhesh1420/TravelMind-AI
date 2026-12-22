@@ -17,6 +17,12 @@ export default function TripHistory() {
       const res = await fetch('http://localhost:8000/trips/history', {
         headers: { Authorization: `Bearer ${token}` }
       })
+      if (res.status === 401) {
+        sessionStorage.removeItem('token')
+        sessionStorage.removeItem('username')
+        window.location.href = '/login'
+        return
+      }
       const data = await res.json()
       setTrips(data.trips || [])
     } catch (err) {
@@ -32,6 +38,12 @@ export default function TripHistory() {
       const res = await fetch(`http://localhost:8000/trips/history/${index}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
+      if (res.status === 401) {
+        sessionStorage.removeItem('token')
+        sessionStorage.removeItem('username')
+        window.location.href = '/login'
+        return
+      }
       const tripData = await res.json()
       navigate('/trip', { state: { tripData } })
     } catch (err) {
