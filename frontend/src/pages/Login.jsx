@@ -26,6 +26,10 @@ export default function Login() {
         sessionStorage.setItem('username', form.username)
         window.location.href = '/plan'
       } else {
+        if (res.status === 429) {
+        setError('Too many attempts. Please wait a minute and try again.')
+        return
+      }
         setError(data.detail || 'Invalid credentials')
       }
     } catch (err) {

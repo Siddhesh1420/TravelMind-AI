@@ -24,6 +24,7 @@ app=FastAPI(
 )
 
 limiter=Limiter(key_func=get_remote_address)
+state_users={}
 app.state.limiter=limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
@@ -107,7 +108,7 @@ def get_health():
     return {"status": "ok"}
 
 @app.post("/send-whatsapp")
-async def send_whatsapp(request: Request, data: dict):
+async def send_whatsapp(request: Request, data: dict,current_user: str = Depends(get_current_user)):
     phone_number = data.get("phone_number")
     message = data.get("message")
     
@@ -124,21 +125,25 @@ async def send_whatsapp(request: Request, data: dict):
         raise HTTPException(status_code=500, detail="Failed to send WhatsApp message")
     
 @app.get("/auth/google")
-async def google_auth(user_id: str = "default"):
+async def google_auth( current_user: str = Depends(get_current_user)):
     auth_url, state = get_auth_url()
+    state_users[state] = current_user  # Store the user associated with this state
     return {"auth_url": auth_url, "state": state}
 
 @app.get("/auth/callback")
 async def google_callback(code: str, state: str = None):
+    user_id= state_users.pop(state, None)
+    if not user_id:
+        raise HTTPException(status_code=400, detail="Unknown or expired connection request")
     try:
-        exchange_code_for_token(code,state, "default")
+        exchange_code_for_token(code,state, user_id)
         return {"message": "Google Calendar connected successfully!"}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 @app.post("/calendar/create")
-async def create_events(request: Request, data: dict):
-    user_id = data.get("user_id", "default")
+async def create_events(request: Request, data: dict, current_user: str = Depends(get_current_user)):
+    user_id = current_user
     calendar_events = data.get("calendar_events", [])
     
     if not calendar_events:
@@ -152,15 +157,19 @@ async def create_events(request: Request, data: dict):
         raise HTTPException(status_code=400, detail="Failed to create events — please connect Google Calendar first")
     
 @app.post("/register")
-async def register(form_data: OAuth2PasswordRequestForm = Depends()):
+@limiter.limit("3/minute")
+async def register(request: Request, form_data: OAuth2PasswordRequestForm = Depends()):
     if form_data.username in users_db:
         raise HTTPException(status_code=400, detail="Username already exists")
+    if len(form_data.password) < 8:
+        raise HTTPException(status_code=400, detail="Password must be at least 8 characters long")
     users_db[form_data.username] = hash_password(form_data.password)
     save_users(users_db) 
     return {"message": "User registered successfully"}
 
 @app.post("/token")
-async def login(form_data: OAuth2PasswordRequestForm = Depends()):
+@limiter.limit("3/minute")
+async def login(request: Request, form_data: OAuth2PasswordRequestForm = Depends()):
     user = users_db.get(form_data.username)
     if not user or not verify_password(form_data.password, user):
         raise HTTPException(status_code=401, detail="Invalid credentials")
@@ -195,6 +204,6 @@ async def get_trip_detail(index: int, current_user: str = Depends(get_current_us
     from memory.store import load_trip_history
     history = load_trip_history()
     user_trips = history.get(current_user, [])
-    if index >= len(user_trips):
+    if index<0 or  index >= len(user_trips):
         raise HTTPException(status_code=404, detail="Trip not found")
     return user_trips[index]

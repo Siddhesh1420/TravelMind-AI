@@ -16,8 +16,8 @@ export default function Register() {
       setError('Passwords do not match')
       return
     }
-    if (form.password.length < 6) {
-      setError('Password must be at least 6 characters')
+    if (form.password.length < 8) {
+      setError('Password must be at least 8 characters')
       return
     }
 
@@ -33,6 +33,10 @@ export default function Register() {
       if (res.ok) {
         navigate('/login')
       } else {
+        if (res.status === 429) {
+        setError('Too many attempts. Please wait a minute and try again.')
+        return
+        }
         setError(data.detail || 'Registration failed')
       }
     } catch (err) {

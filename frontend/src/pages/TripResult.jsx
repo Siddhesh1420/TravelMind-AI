@@ -272,18 +272,23 @@ export default function TripResult() {
                         // First check if connected
                         const res = await fetch('http://localhost:8000/calendar/create', {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionStorage.getItem('token')}` },
                         body: JSON.stringify({
-                            user_id: 'default',
                             calendar_events: displayData.calendar_events
                         })
                         })
                         const data = await res.json()
+                        if (res.status === 401) {
+                        sessionStorage.removeItem('token')
+                        sessionStorage.removeItem('username')
+                        window.location.href = '/login'
+                        return
+                      }
                         if (res.ok) {
                         alert(`✅ ${data.message}`)
                         } else {
                         // Not connected — redirect to auth
-                        const authRes = await fetch('http://localhost:8000/auth/google')
+                        const authRes = await fetch('http://localhost:8000/auth/google',{headers: { Authorization: `Bearer ${sessionStorage.getItem('token')}` }})
                         const authData = await authRes.json()
                         window.open(authData.auth_url, '_blank')
                         }
