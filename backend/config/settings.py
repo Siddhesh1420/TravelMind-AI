@@ -34,7 +34,9 @@ ATTRACTION_CONTENT_LENGTH = int(os.getenv("ATTRACTION_CONTENT_LENGTH", "100"))
 TIP_CONTENT_LENGTH = int(os.getenv("TIP_CONTENT_LENGTH", "150"))
 
 # ── Auth ──────────────────────────────────────────
-SECRET_KEY = os.getenv("SECRET_KEY", "travelmind-secret-key-change-in-production")
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is not set. Please set it in your environment variables.")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("TOKEN_EXPIRE", "30"))
 
 # ── Rate Limiting ─────────────────────────────────
@@ -43,7 +45,4 @@ RATE_LIMIT = os.getenv("RATE_LIMIT", "5/minute")
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
 GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "http://localhost:8000/auth/callback")
-
-SECRET_KEY = os.getenv("SECRET_KEY", "travelmind-secret-key-change-in-production")
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
