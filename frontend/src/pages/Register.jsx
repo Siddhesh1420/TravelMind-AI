@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-
+import { BASE_URL } from '../services/api'
 export default function Register() {
   const navigate = useNavigate()
   const [form, setForm] = useState({ username: '', password: '', confirm: '' })
@@ -23,7 +23,7 @@ export default function Register() {
 
     setLoading(true)
     try {
-      const res = await fetch('http://localhost:8000/register', {
+      const res = await fetch(`${BASE_URL}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: `username=${form.username}&password=${form.password}`

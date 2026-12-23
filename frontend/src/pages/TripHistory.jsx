@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-
+import { BASE_URL } from '../services/api'
 export default function TripHistory() {
   const navigate = useNavigate()
   const [trips, setTrips] = useState([])
@@ -14,7 +14,7 @@ export default function TripHistory() {
   const fetchHistory = async () => {
     try {
       const token = sessionStorage.getItem('token')
-      const res = await fetch('http://localhost:8000/trips/history', {
+      const res = await fetch(`${BASE_URL}/trips/history`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (res.status === 401) {
@@ -35,7 +35,7 @@ export default function TripHistory() {
   const viewTrip = async (index) => {
     try {
       const token = sessionStorage.getItem('token')
-      const res = await fetch(`http://localhost:8000/trips/history/${index}`, {
+      const res = await fetch(`${BASE_URL}/trips/history/${index}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (res.status === 401) {

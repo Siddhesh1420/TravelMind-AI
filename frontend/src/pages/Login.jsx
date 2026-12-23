@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { BASE_URL } from '../services/api'
 
 export default function Login() {
   const navigate = useNavigate()
@@ -14,7 +15,7 @@ export default function Login() {
     setLoading(true)
 
     try {
-      const res = await fetch('http://localhost:8000/token', {
+      const res = await fetch(`${BASE_URL}/token`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: `username=${form.username}&password=${form.password}`

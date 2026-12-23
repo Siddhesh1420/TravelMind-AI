@@ -6,6 +6,7 @@ import ItineraryCard from '../components/ItineraryCard'
 import BudgetBreakdown from '../components/BudgetBreakdown'
 import TransportCard from '../components/TransportCard'
 import ReactMarkdown from 'react-markdown'
+import { BASE_URL } from '../services/api'
 
 export default function TripResult() {
   const location = useLocation()
@@ -270,7 +271,7 @@ export default function TripResult() {
                     onClick={async () => {
                     try {
                         // First check if connected
-                        const res = await fetch('http://localhost:8000/calendar/create', {
+                        const res = await fetch(`${BASE_URL}/calendar/create`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionStorage.getItem('token')}` },
                         body: JSON.stringify({
@@ -288,7 +289,7 @@ export default function TripResult() {
                         alert(`✅ ${data.message}`)
                         } else {
                         // Not connected — redirect to auth
-                        const authRes = await fetch('http://localhost:8000/auth/google',{headers: { Authorization: `Bearer ${sessionStorage.getItem('token')}` }})
+                        const authRes = await fetch(`${BASE_URL}/auth/google`,{headers: { Authorization: `Bearer ${sessionStorage.getItem('token')}` }})
                         const authData = await authRes.json()
                         window.open(authData.auth_url, '_blank')
                         }
