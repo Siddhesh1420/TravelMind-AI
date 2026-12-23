@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend              # folder with the backend Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env              # the secrets file
+    volumes:
+      - backend_data:/app/data      # see the note below
+
+  frontend:
+    build:
+      context: ./frontend                # folder with the frontend Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "3000:80"                  # nginx listens on this port inside
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:
