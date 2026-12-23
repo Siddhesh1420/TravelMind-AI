@@ -9,7 +9,7 @@ def get_weather(city:str):
     Fetch the weather data for a given city between the dates specified in the form of 
     dictionary"""
     api=os.getenv("OPENWEATHERMAP_API_KEY")
-    response = requests.get(f'https://api.openweathermap.org/data/2.5/forecast?q={city}&appid={api}&units=metric',verify=False)
+    response = requests.get(f'https://api.openweathermap.org/data/2.5/forecast?q={city}&appid={api}&units=metric')
     res=response.json()
     if 'list' not in res:
         print(f"Weather API error for {city}: {res.get('message', 'Unknown error')}")
