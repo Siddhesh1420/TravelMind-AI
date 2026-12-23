@@ -1,8 +1,5 @@
 import requests
-import urllib3
 import httpx
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # Patch requests SSL
 original_request = requests.Session.request

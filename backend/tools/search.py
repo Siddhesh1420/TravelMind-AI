@@ -1,10 +1,7 @@
 import requests
-import urllib3
 import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 original_request = requests.Session.request
 def patched_request(self, *args, **kwargs):
