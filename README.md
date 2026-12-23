@@ -1,6 +1,8 @@
 #  TravelMind AI — Intelligent Multi-Agent Trip Planning Platform
 
-> **Status:** Not deployed yet. Deployment (Docker, CI, Azure) is in progress.
+[![Tests](https://github.com/Siddhesh1420/travelmind-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/Siddhesh1420/travelmind-ai/actions/workflows/tests.yml)
+
+> **Status:** Runs locally with Docker Compose; CI runs the tests on every push. Cloud deployment (Azure) is planned.
 
 > **Voice-enabled AI trip planner powered by a multi-agent LangGraph pipeline with real-time flight, hotel, and weather data.**
 
