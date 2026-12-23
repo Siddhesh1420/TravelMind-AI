@@ -13,9 +13,9 @@ def test_health_endpoint():
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
-def test_plan_missing_fields_returns_422():
+def test_plan_missing_fields_returns_401():
     response = client.post("/plan", json={})
-    assert response.status_code == 422
+    assert response.status_code == 401
 
 @pytest.mark.skip(reason="Skipping full pipeline test - uses Groq tokens")
 def test_plan_invalid_travel_mode():
