@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+.env
+users.json
+trip_history.json
+token.json
+credentials.json
