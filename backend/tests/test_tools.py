@@ -5,6 +5,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from tools.weather import get_weather
 from tools.attractions import search_attractions
 from tools.search import search
+import pytest
+pytestmark = pytest.mark.integration
 
 # ── Weather Tests ─────────────────────────────────
 
