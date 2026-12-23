@@ -3,13 +3,6 @@ import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-# Patch requests to disable SSL verification
-original_request = requests.Session.request
-def patched_request(self, *args, **kwargs):
-    kwargs['verify'] = False
-    return original_request(self, *args, **kwargs)
-requests.Session.request = patched_request
-
 from tavily import TavilyClient
 from config.settings import TAVILY_API_KEY
 

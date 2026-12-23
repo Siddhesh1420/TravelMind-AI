@@ -3,13 +3,6 @@ import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-
-original_request = requests.Session.request
-def patched_request(self, *args, **kwargs):
-    kwargs['verify'] = False
-    return original_request(self, *args, **kwargs)
-requests.Session.request = patched_request
-
 from serpapi import GoogleSearch
 from config.settings import SERPAPI_KEY
 
