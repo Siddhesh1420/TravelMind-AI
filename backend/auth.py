@@ -9,7 +9,7 @@ from config.settings import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
-USERS_FILE = "users.json"
+USERS_FILE = os.getenv("USERS_FILE","users.json")
 MCP_TOKEN = os.getenv("MCP_SECRET_TOKEN")
 if not MCP_TOKEN:
     raise RuntimeError("MCP_SECRET_TOKEN is not set. Please set it in your environment variables.")

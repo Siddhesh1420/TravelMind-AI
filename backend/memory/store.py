@@ -1,7 +1,7 @@
 import json
 import os
 
-TRIPS_FILE = "trip_history.json"
+TRIPS_FILE = os.getenv("TRIPS_FILE", "trip_history.json")
 
 def load_trip_history():
     try:

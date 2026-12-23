@@ -7,7 +7,9 @@ services:
       - ./backend/.env              # the secrets file
     volumes:
       - backend_data:/app/data      # see the note below
-
+    environment:
+      - USERS_FILE:/app/data/users.json
+      - TRIPS_FILE:/app/data/trip_history.json
   frontend:
     build:
       context: ./frontend                # folder with the frontend Dockerfile
