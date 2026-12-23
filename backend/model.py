@@ -1,26 +1,3 @@
-import requests
-import httpx
-
-# Patch requests SSL
-original_request = requests.Session.request
-def patched_request(self, *args, **kwargs):
-    kwargs['verify'] = False
-    return original_request(self, *args, **kwargs)
-requests.Session.request = patched_request
-
-# Patch httpx SSL (used by Groq client)
-original_init = httpx.Client.__init__
-def patched_init(self, *args, **kwargs):
-    kwargs['verify'] = False
-    original_init(self, *args, **kwargs)
-httpx.Client.__init__ = patched_init
-
-original_async_init = httpx.AsyncClient.__init__
-def patched_async_init(self, *args, **kwargs):
-    kwargs['verify'] = False
-    original_async_init(self, *args, **kwargs)
-httpx.AsyncClient.__init__ = patched_async_init
-
 import time
 from config.settings import (
     USE_LOCAL, GROQ_MODEL, OLLAMA_MODEL,
